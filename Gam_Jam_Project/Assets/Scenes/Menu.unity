@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657826, g: 0.49641263, b: 0.57481676, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -229,7 +229,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1202573266251888887, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2021334248187770298, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
       propertyPath: m_Name
@@ -237,7 +237,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2021334248187770298, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2638680226658318560, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
       propertyPath: m_Pivot.x
@@ -354,12 +354,17 @@ PrefabInstance:
     - target: {fileID: 3377506316355561180, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
       propertyPath: pauseMenu
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1010048642}
     - target: {fileID: 3377506316355561180, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
       propertyPath: instructionsMenu
       value: 
       objectReference: {fileID: 2021334248187770298, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
-    m_RemovedComponents: []
+    - target: {fileID: 7005698782772108542, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3377506316355561180, guid: ea17261e1d8d4934aa59990d772123a8, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -432,6 +437,11 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1010048642 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4568745424423146455, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
+  m_PrefabInstance: {fileID: 8980824120168034596}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1810109096
 GameObject:
   m_ObjectHideFlags: 0
@@ -536,7 +546,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 628623534104073966, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
   m_PrefabInstance: {fileID: 8980824120168034596}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1010048642}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d28544edb3e3ca4a92fc661028c07ed, type: 3}
@@ -553,7 +563,7 @@ PrefabInstance:
     - target: {fileID: 628623534104073966, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
       propertyPath: pauseMenu
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1010048642}
     - target: {fileID: 628623534104073966, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
       propertyPath: instructionsMenu
       value: 
@@ -562,6 +572,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 157415411}
+    - target: {fileID: 1866779831900158871, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3080676063577333031, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1

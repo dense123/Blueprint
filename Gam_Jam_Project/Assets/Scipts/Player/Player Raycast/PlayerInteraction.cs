@@ -98,7 +98,7 @@ public class PlayerInteraction : MonoBehaviour
         //if(target.CompareTag("Blueprint"))
 
     }
-    void deselectMethod()
+    public void deselectMethod()
     {
         Interactable target = interactedTarget.GetComponent<Interactable>();
         target.isInteractedWith = false;

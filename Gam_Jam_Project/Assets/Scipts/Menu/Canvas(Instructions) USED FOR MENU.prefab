@@ -1090,7 +1090,7 @@ GameObject:
   - component: {fileID: 434089898331919647}
   - component: {fileID: 3377506316355561180}
   m_Layer: 5
-  m_Name: Canvas(Instructions)
+  m_Name: Canvas(Instructions) USED FOR MENU
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

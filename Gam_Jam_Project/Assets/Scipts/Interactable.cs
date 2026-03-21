@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -25,8 +26,15 @@ public class Interactable : MonoBehaviour
         {
             EnableOutlineObject();
             SetOutlineColor(Color.red);
+            Interact();
         }
     }
+
+    protected virtual void Interact()
+    {
+
+    }
+
     public void EnableOutlineObject()
     {
         outline.enabled = true;

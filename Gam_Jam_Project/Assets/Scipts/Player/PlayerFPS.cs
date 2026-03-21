@@ -50,7 +50,9 @@ public class PlayerFPS : MonoBehaviour
             playerRaycast = GetComponent<PlayerRaycast>();
         if(playerTranslucentRectangle == null)
             playerTranslucentRectangle = GetComponent<PlayerTranslucentRectangle>();
-        //menu = GameManager.instance.Menu;
+
+        if (menu == null)
+            menu = GameManager.instance.Menu;
     }
 
     // Update is called once per frame

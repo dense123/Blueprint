@@ -2,7 +2,7 @@
     "name": "PlayerControls",
     "maps": [
         {
-            "name": "Mouse & KeyBoard",
+            "name": "Player",
             "id": "081afde3-e155-41ad-a6d9-0450ac8f90f9",
             "actions": [
                 {
@@ -283,6 +283,34 @@
                 {
                     "name": "",
                     "id": "c830affa-f569-4506-bc47-ee7e43e059ab",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "UI",
+            "id": "caa34748-e1a3-40bf-9a2d-51e38bf20d97",
+            "actions": [
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "fa416169-c094-4e4b-aa89-94c0422827ba",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "44f1a7b8-1173-414b-af48-2023bfc5819c",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",

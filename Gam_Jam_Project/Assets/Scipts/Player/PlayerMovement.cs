@@ -37,17 +37,6 @@ public class PlayerMovement : MonoBehaviour
         set { canMove = value; }
     }
 
-
-    private void OnEnable()
-    {
-        fire.action.started += Fire;
-    }
-
-    private void OnDisable()
-    {
-        fire.action.started -= Fire;
-    }
-
     private void Start()
     {
         isPreviousGrounded = isGrounded;
@@ -57,11 +46,6 @@ public class PlayerMovement : MonoBehaviour
             camera = Camera.main.transform;
     }
 
-    //Just a test for button input
-    private void Fire(InputAction.CallbackContext obj)
-    {
-        //Debug.Log("Fired");
-    }
 
     private void OnTriggerStay(Collider collision)
     {
@@ -72,13 +56,6 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    //private void OnTriggerEnter(Collider other)
-    //{
-    //    if (other.gameObject.CompareTag("Ground") || other.gameObject.CompareTag("Block"))
-    //    {
-    //        isGrounded = true;
-    //    }
-    //}
 private void OnTriggerExit(Collider other)
 {
     if (other.gameObject.CompareTag("Ground") || other.gameObject.CompareTag("Block"))

@@ -21,12 +21,16 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI UIText;
     private bool isTextDefault = true;
 
-
+    private void Awake()
+    {
+        instance = this;
+    }
 
     // Start is called before the first frame update
     void Start()
     {
-        instance = this;
+        if (menu == null)
+            menu = GetComponent<Menu>();
         
     }
 

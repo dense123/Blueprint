@@ -10,26 +10,38 @@ public class Menu : MonoBehaviour
 {
     public GameObject pauseMenu;
     public GameObject instructionsMenu;
-    public InputActionReference pause;
     public bool isPaused;
     [SerializeField] Slider mouseSensitivitySlider;
     [SerializeField] TextMeshProUGUI mouseSensText;
+    [HideInInspector]
     public float mouseSensitivity = 50f;
-    
+    public PlayerInput playerInput;
+
+
+    private void Awake()
+    {
+        if(mouseSensitivitySlider != null)
+            mouseSensitivitySlider.value = mouseSensitivity;
+        pauseMenu.SetActive(SceneManager.GetActiveScene().buildIndex == 0);
+        if (playerInput != null)
+            playerInput.SwitchCurrentActionMap("Player");
+    }
 
     private void Start()
     {
-        pauseMenu.SetActive(false);
+        
+        instructionsMenu.SetActive(false);
         Time.timeScale = 1.0f;
-
-        mouseSensitivitySlider.value = mouseSensitivity;
-        mouseSensText.SetText(mouseSensitivity.ToString("0.00"));
-
-        mouseSensitivitySlider.onValueChanged.AddListener((v) =>
+        if (mouseSensitivitySlider != null)
         {
-            mouseSensText.SetText(v.ToString("0.00"));
-            mouseSensitivity = v;
-        });
+            mouseSensText.SetText(mouseSensitivity.ToString("0.00"));
+
+            mouseSensitivitySlider.onValueChanged.AddListener((v) =>
+            {
+                mouseSensText.SetText(v.ToString("0.00"));
+                mouseSensitivity = v;
+            });
+        }
     }
 
     public void Play()
@@ -43,66 +55,53 @@ public class Menu : MonoBehaviour
 
     public void Restart()
     {
-        SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-    public void OnApplicationPause(bool pause)
+    public void PauseMenuActivate(bool pause)
     {
-        if (pauseMenu != null)
+        if (pauseMenu != null && playerInput != null)
         {
             if (pause)
             {
-                Cursor.lockState = CursorLockMode.None;
-                Time.timeScale = 0f;
-                isPaused = true;
+                SwitchToUi();
                 pauseMenu.SetActive(true);
+                isPaused = true;
             }
             else
             {
-                Time.timeScale = 1f;
+                SwitchToPlayer();
                 isPaused = false;
                 pauseMenu.SetActive(false);
             }
         }
     }
-
-    private void OnEnable()
+    public void Pause(InputAction.CallbackContext obj)
     {
-        if (pauseMenu != null)
-            pause.action.started += Pause;
-
-    }
-
-    private void OnDisable()
-    {
-        if (pauseMenu != null)
-            pause.action.started -=  Pause;
-    }
-    private void Update()
-    {
-       
-    }
-
-    private void Pause(InputAction.CallbackContext obj)
-    {
-        Debug.Log("press pause");
-        if (isPaused == false)
-        {
-
-            OnApplicationPause(true);
-        }
-        else
-        {
-            OnApplicationPause(false);
-        }
-        
+        PauseMenuActivate(!pauseMenu.activeSelf);        
     }
 
     public void OpenInstructions()
     {
         instructionsMenu.SetActive(true);
+
     }
     public void CloseInstructions()
     {
         instructionsMenu.SetActive(false);
+    }
+
+    void SwitchToUi()
+    {
+        playerInput.SwitchCurrentActionMap("UI");
+        
+        Cursor.lockState = CursorLockMode.None;
+        Time.timeScale = 0f;
+    }
+
+    void SwitchToPlayer()
+    {
+        playerInput.SwitchCurrentActionMap("Player");
+        Time.timeScale = 1f;
+        CloseInstructions();
     }
 }

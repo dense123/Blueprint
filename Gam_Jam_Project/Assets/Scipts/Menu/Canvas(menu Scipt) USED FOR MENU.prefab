@@ -555,7 +555,7 @@ GameObject:
   - component: {fileID: 6926342841808411485}
   - component: {fileID: 628623534104073966}
   m_Layer: 5
-  m_Name: Canvas(menu Scipt)
+  m_Name: Canvas(menu Scipt) USED FOR MENU
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
