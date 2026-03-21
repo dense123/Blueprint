@@ -689,8 +689,20 @@ PrefabInstance:
       value: OpenInstructions
       objectReference: {fileID: 0}
     - target: {fileID: 7564104206646270397, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 160
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564104206646270397, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564104206646270397, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -60
+      value: -200
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564104206646270397, guid: c08d675f56cef3f4d8f5117f0dfd57b1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 150
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
